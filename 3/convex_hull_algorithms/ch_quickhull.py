@@ -9,12 +9,12 @@ def build_P1(df) -> np.ndarray:
     return df[["trip_duration", "passenger_count"]].to_numpy(dtype=np.float64)
 
 def dist_from_line(p1, p2, p):
-    return (p[1] - p1[1])*(p2[0] - p1[0]) - (p2[1] - p1[1])*(p[0] - p1[0])
+    return (p[1] - p1[1])*(p2[0] - p1[0]) - (p2[1] - p1[1])*(p[0] - p1[0]) #distance of p from the line p1->p2
 
-def find_hull(points, p1, p2):
+def find_hull(points, p1, p2): #find the points on the ch for a given set of points on one side of the line p1->p2
     if not points:
         return []
-    farthest_point = None
+    farthest_point = None #the point farthest from the line p1->p2
     max_dist = 0.0
     max_projection = -float("inf")
 
@@ -34,7 +34,8 @@ def find_hull(points, p1, p2):
     if farthest_point is None:
         return []
 
-    hull = [farthest_point]
+    hull = [farthest_point] #the farthest point is part of the hull
+    #partition the points into new sets
     points_above_p1_fp = []
     for point in points:
         if dist_from_line(p1, farthest_point, point) > 0:
@@ -45,6 +46,7 @@ def find_hull(points, p1, p2):
         if dist_from_line(farthest_point, p2, point) > 0:
             points_above_fp_p2.append(point)
 
+    #recurse on the new sets of points
     hull_left = find_hull(points_above_p1_fp, p1, farthest_point)
     hull_right = find_hull(points_above_fp_p2, farthest_point, p2)
 
@@ -55,9 +57,10 @@ def quickhull(points):
     if len(points) < 3:
         return []
     
-    a = min(points)
-    b = max(points)
+    a = min(points) #the leftmost point
+    b = max(points) #the rightmost point
 
+    #partition the rest of the points into two sets
     points_above = []
     points_below = []
 
@@ -70,6 +73,7 @@ def quickhull(points):
         elif side < 0:
             points_below.append(point)
 
+    #recursively find the hull of the upper and lower parts
     hull_above = find_hull(points_above, a, b)
     hull_below = find_hull(points_below, b, a)
 

@@ -33,7 +33,7 @@ def merge_hulls(left, right):
                 is_collinear = False
         if is_collinear:
             return [low, high]
-
+    #ia is the rightmost point of the left hull and ib is the leftmost point of the right hull
     ia = 0
     ib = 0
     for i in range(1, n_left):
@@ -42,7 +42,7 @@ def merge_hulls(left, right):
     for i in range(1, n_right):
         if is_smaller(right[i], right[ib]):
             ib = i
-
+    #while the next point is above a->b, move a counter-clockwise and b clockwise (upper tangent)
     a = ia
     b = ib
     moved = True
@@ -56,7 +56,7 @@ def merge_hulls(left, right):
             moved = True
     upperA = a
     upperB = b
-
+    #while the next point is below a->b, move a clockwise and b counter-clockwise (lower tangent)
     a = ia
     b = ib
     moved = True
@@ -75,13 +75,13 @@ def merge_hulls(left, right):
     left_i = upperA
     while left_i != lowerA:
         left_i = (left_i + 1) % n_left
-        merged.append(left[left_i])
+        merged.append(left[left_i]) #left hull from the upper tangent point to the lower tangent point
     merged.append(right[lowerB])
     right_i = lowerB
     while right_i != upperB:
         right_i = (right_i + 1) % n_right
-        merged.append(right[right_i])
-
+        merged.append(right[right_i]) #right hull from the lower tangent point to the upper tangent point
+    #remove from the final hull the points that are collinear with their neighbours
     m = len(merged)
     hull = []
     for k in range(m):
@@ -89,10 +89,10 @@ def merge_hulls(left, right):
             hull.append(merged[k])
     return hull
     
-def build_hull(points, low, high):
+def build_hull(points, low, high): #returns the hull of points in counter-clockwise order
     if high - low == 1:
         return [points[low]]        
-
+    #divide the points into two halves
     mid = (low + high) // 2
     return merge_hulls(build_hull(points, low, mid), build_hull(points, mid, high))
 
@@ -100,7 +100,7 @@ def divide_and_conquer(points):
     n = len(points)
     if n < 3:
         return []
-    points = sorted(points)
+    points = sorted(points) #sort the points by x (and by y if x is equal)
     hull = build_hull(points, 0, n)
     if len(hull) < 3:
         return []

@@ -9,28 +9,27 @@ def build_P1(df) -> np.ndarray:
     return df[["trip_duration", "passenger_count"]].to_numpy(dtype=np.float64)
 
 def cross(a, b, c):
-    return (b[0] - a[0])*(c[1] - a[1]) - (b[1] - a[1])*(c[0] - a[0])
+    return (b[0] - a[0])*(c[1] - a[1]) - (b[1] - a[1])*(c[0] - a[0]) #returns positive if c is on the left of a->b and negative if it's on the right
 
 def andrews_algorithm(points):
     n = len(points)
     if n < 3:
         return []
-
-    points = sorted(points)
+    points = sorted(points) #sort the points by x (and by y if x is equal)
 
     lower_hull = []
     upper_hull = []
 
     for point in points:
         while len(lower_hull) >= 2 and cross(lower_hull[-2], lower_hull[-1], point) <= 0:
-            lower_hull.pop()
+            lower_hull.pop() #remove the last point of the set if it is NOT on the left of the line formed by the two previous points 
         lower_hull.append(point)
 
     for point in reversed(points):
         while len(upper_hull) >= 2 and cross(upper_hull[-2], upper_hull[-1], point) <= 0:
             upper_hull.pop()
         upper_hull.append(point)
-
+    #concatenate the two hulls (omitting the last point of each as it is included in the other hull)
     return lower_hull[:-1] + upper_hull[:-1]
 
 def test_andrews_algorithm(points):

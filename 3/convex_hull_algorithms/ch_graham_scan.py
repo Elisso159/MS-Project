@@ -11,9 +11,6 @@ def build_P1(df) -> np.ndarray:
 def orientation(p0, p1, p2):
     return (p0[0]*(p1[1]-p2[1])) + (p1[0]*(p2[1]-p0[1])) + (p2[0]*(p0[1]-p1[1])) #returns positive if the orientation of (p0, p1, p2) is counter-clockwise, negative if clockwise and 0 if collinear
 
-def cross(a, b, c):
-    return (b[0] - a[0])*(c[1] - a[1]) - (b[1] - a[1])*(c[0] - a[0])
-
 def distSq(a, b):
     return (a[0]-b[0])**2 + (a[1]-b[1])**2
 
@@ -29,7 +26,7 @@ def graham_scan(points):
     i = 0
     while i < len(rest):
         j = i
-        while j + 1 < len(rest) and cross(p0, rest[i], rest[j+1]) == 0:
+        while j + 1 < len(rest) and orientation(p0, rest[i], rest[j+1]) == 0:
             j += 1
         run = rest[i:j + 1]
         if j > i:
