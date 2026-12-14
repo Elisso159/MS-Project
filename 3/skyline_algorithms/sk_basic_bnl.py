@@ -60,4 +60,4 @@ if __name__ == "__main__":
     P2_distinct = list(dict.fromkeys(map(tuple, P2)))
     for n in [len(P2_distinct)//10, len(P2_distinct)//5, len(P2_distinct)//2, len(P2_distinct)]:
         skyline, dt, aux = test_skyline_bnl(P2_distinct[:n])
-        print(f"number of points = {n:8d} \tnumber of skyline points = {len(skyline):3d} \ttime = {dt:10.3f}s \ttime/n = {dt/n:.3e} \taux/n = {aux/n:.2f}B")
+        print(f"number of points = {n:8d} \tnumber of skyline points = {len(skyline):3d} \ttime = {dt:10.3f}s \ttime/n = {dt/n:.3e} \taux/h = {aux/len(skyline):.2f}B")
