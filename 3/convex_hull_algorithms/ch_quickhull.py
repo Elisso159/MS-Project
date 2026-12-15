@@ -98,7 +98,10 @@ def test_quickhull(points):
 
 if __name__ == "__main__":
     P1 = build_P1(preprocess.df)
+    print("Data loading done")
     P1_distinct = list(dict.fromkeys(map(tuple, P1)))
+    print("Data deduplication done")
+    print("Computing Convex Hull using Quickhull...")
     for n in [len(P1_distinct)//10, len(P1_distinct)//5, len(P1_distinct)//2, len(P1_distinct)]:
-                hull, dt, aux = test_quickhull(P1_distinct[:n])
-                print(f"number of points = {n:8d} \tnumber of ch points = {len(hull):3d} \ttime = {dt:10.3f}s \ttime/(n*logn) = {dt/(n*math.log(n)):.3e} \taux/n = {aux/n:.2f}B")
+        hull, dt, aux = test_quickhull(P1_distinct[:n])
+        print(f"Number of points examined: {n} \tConvex Hull size: {len(hull)} \tTime = {dt:.3f}s \t\ttime/(n*logn) = {dt/(n*math.log(n)):.3e} \taux/n = {aux/n:.3f}")

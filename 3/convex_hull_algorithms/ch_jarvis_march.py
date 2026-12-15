@@ -63,11 +63,10 @@ def test_jarvis_march(points):
 
 if __name__ == "__main__":
     P1 = build_P1(preprocess.df)
-    #n = len(P1)
-    #hull, dt = test_jarvis_march(P1)
-    #print(f"number of points ={n:8d} \nnumber of ch points ={len(hull):3d} \ntime ={dt:10.3f}s")
-
+    print("Data loading done")
     P1_distinct = list(dict.fromkeys(map(tuple, P1)))
+    print("Data deduplication done")
+    print("Computing Convex Hull using Jarvis March...")
     for n in [len(P1_distinct)//10, len(P1_distinct)//5, len(P1_distinct)//2, len(P1_distinct)]:
         hull, dt, aux = test_jarvis_march(P1_distinct[:n])
-        print(f"number of points = {n:8d} \tnumber of ch points = {len(hull):3d} \ttime = {dt:10.3f}s \ttime/(n*h) = {dt/(n*len(hull)):.3e} \taux/h = {aux/len(hull):.2f}B")
+        print(f"Number of points examined: {n} \tConvex Hull size: {len(hull)} \tTime = {dt:.3f}s \t\time/(n*h) = {dt/(n*len(hull)):.3e} \taux/h = {aux/len(hull):.3f}")
