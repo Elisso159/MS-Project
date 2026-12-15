@@ -57,7 +57,10 @@ def test_skyline_bnl(points):
 
 if __name__ == "__main__":
     P2 = build_P2(preprocess.df)
+    print("Data loading done")
     P2_distinct = list(dict.fromkeys(map(tuple, P2)))
+    print("Data deduplication done")
+    print("Computing Skyline using Basic BNL...")
     for n in [len(P2_distinct)//10, len(P2_distinct)//5, len(P2_distinct)//2, len(P2_distinct)]:
         skyline, dt, aux = test_skyline_bnl(P2_distinct[:n])
-        print(f"number of points = {n:8d} \tnumber of skyline points = {len(skyline):3d} \ttime = {dt:10.3f}s \ttime/n = {dt/n:.3e} \taux/h = {aux/len(skyline):.2f}B")
+        print(f"Number of points examined: {n} \tSkyline size: {len(skyline)} \tTime = {dt:.3f}s \t\ttime/n = {dt/n:.3e} \taux/h = {aux/len(skyline):.3f}")
