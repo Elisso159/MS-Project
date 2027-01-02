@@ -14,9 +14,9 @@ class Node:
 
 
 class SegmentTree:
-	def __init__(self, dataset):
+	def __init__(self, dataset, limit):
 		proc_dt =ProcessingData(dataset)
-		self.array = proc_dt.df.head(50).reset_index(drop=True) 
+		self.array = proc_dt.df.head(limit).reset_index(drop=True) 
 
 		if "id" not in self.array.columns:
 			self.array["id"]=self.array.index
@@ -90,9 +90,6 @@ class SegmentTree:
 
 		#Insert id
 		if "pickup_datetime" in self.array.columns and "dropoff_datetime" in self.array.columns:
-			'''print("Columns:", list(self.array.columns))
-			print("Rows:", len(self.array), "Coords n:", self.n)
-			print("Null datetimes:", self.array["pickup_datetime"].isna().sum(), self.array["dropoff_datetime"].isna().sum())'''
 			for _, row in self.array.iterrows():
 				p_dt = row["pickup_datetime"]
 				d_dt=row["dropoff_datetime"]
@@ -316,12 +313,3 @@ class SegmentTree:
 		mid = l_range + (r_range - l_range) // 2
 		self.print_array_tree(2 * index + 1, l_range, mid, depth + 1)
 		self.print_array_tree(2 * index + 2, mid + 1, r_range, depth + 1)
-
-
-
-#------------------------Main--------------------------
-if __name__=="__main__":
-	segTree=SegmentTree("train.csv")
-	segTree.print_array_tree()
-	res=segTree.get_query()
-	print(f"\n\nResult ids :", res)
